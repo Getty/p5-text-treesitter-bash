@@ -30,7 +30,7 @@ and hazards are in `.claude/rules/text-treesitter-bash-rules.md`.
 | Implement / refactor / debug walker, Checker, or Security::Rule::* | `text-treesitter-bash-worker` (default) |
 | Commits, `Changes`, card → done, pre-release audit | `text-treesitter-bash-release-manager` |
 
-The agents carry their knowledge via `briefing.skills` (see `.claude/agents/`); the main
+The agents carry their knowledge via `skills:` (see `.claude/agents/`); the main
 agent delegates rather than loading them. Skill sources live under `.claude/skills/` —
 the repo architecture, data shapes, walker quirks and rule contract are in
 `text-treesitter-bash-core`; Perl house conventions in `getty-perl-core`. Ticket
