@@ -65,6 +65,21 @@ C<parse_error> findings.
 
 For richer security rules, see L<Text::Treesitter::Bash::Security::Checker>.
 
+=head1 REQUIREMENTS
+
+L<Text::Treesitter> links a system C<libtree-sitter>, which it finds with
+C<pkg-config> (package C<tree-sitter>, 0.6.3 or newer): install the development
+package of the library and C<pkg-config> before installing this distribution.
+L<Alien::Tree::Sitter> only supplies the header C<tree_sitter/parser.h> for the
+build of the Bash grammar.
+
+The tests of L<Text::Treesitter> need that header as well. Where the system
+package ships none (Debian trixie, Ubuntu 26.04, Fedora 45), install
+L<Alien::Tree::Sitter> first, copy its F<include/tree_sitter/parser.h> (below
+C<< Alien::Tree::Sitter->dist_dir >>) into the F<tree_sitter> subdirectory of an
+otherwise empty directory and put that directory on C<C_INCLUDE_PATH> while
+installing L<Text::Treesitter>.
+
 =head1 METHODS
 
 =head2 new

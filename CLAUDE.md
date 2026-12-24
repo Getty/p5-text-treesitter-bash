@@ -9,11 +9,14 @@ over them — primarily for AI-agent approval flows that classify raw bash befor
 ## Setup
 
 ```bash
-sudo apt-get install -y libtree-sitter-dev   # system library, once (Debian/Ubuntu)
+sudo apt-get install -y libtree-sitter-dev pkg-config   # the library Text::Treesitter links (Debian/Ubuntu)
 cpanm --installdeps .                         # Perl deps (reads cpanfile)
 dzil build && dzil test                       # Dist::Zilla, [@Author::GETTY]
 prove -lv t/                                  # or run the suite directly
 ```
+
+Debian trixie, Ubuntu 26.04 and Fedora 45 ship no `tree_sitter/parser.h`; there, install
+`Text::Treesitter` as README "Installation" shows.
 
 Every process that parses compiles `tree-sitter-bash.so` from
 `share/tree-sitter-bash/src/` into a `TMPDIR` tempdir once — slow per process (so per

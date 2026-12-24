@@ -60,10 +60,39 @@ See [`docs/SECURITY.md`](docs/SECURITY.md) for the threat model, rule catalogue,
 cpanm Text::Treesitter::Bash
 ```
 
-The distribution vendors the tree-sitter grammar sources and compiles them
-on first use via `Text::Treesitter::Language::build`. Requires the
-`libtree-sitter` system library (Debian/Ubuntu: `apt-get install libtree-sitter-dev`). The tree-sitter headers for the grammar build come from
-`Alien::Tree::Sitter`.
+The distribution vendors the tree-sitter-bash grammar sources and compiles them
+on first use via `Text::Treesitter::Language::build`. It needs two parts of
+tree-sitter:
+
+- **The library, from your system.** [`Text::Treesitter`](https://metacpan.org/pod/Text::Treesitter)
+  (0.13) asks `pkg-config` for `tree-sitter`, version 0.6.3 or newer, and links
+  that `libtree-sitter`. Install the library's development package and
+  `pkg-config` first:
+
+  ```bash
+  apt-get install libtree-sitter-dev pkg-config          # Debian, Ubuntu
+  dnf install libtree-sitter-devel pkgconf-pkg-config    # Fedora
+  ```
+
+- **The grammar headers, from CPAN.** `Alien::Tree::Sitter` provides
+  `tree_sitter/parser.h` for the build of the Bash grammar. It does not provide
+  the library `Text::Treesitter` runs on.
+
+The tests of `Text::Treesitter` compile a grammar of their own that includes
+`tree_sitter/parser.h`. The packages of Debian bookworm (0.20.7) and Ubuntu
+24.04 ship that header; those of Debian trixie (0.22.6), Ubuntu 26.04 (0.25.9)
+and Fedora 45 (0.26.13) do not, and on trixie `cpanm Text::Treesitter` fails in
+these tests. Give it the `parser.h` of `Alien::Tree::Sitter`, on its own, so the
+`api.h` of your system stays in use:
+
+```bash
+cpanm Alien::Tree::Sitter
+headers=$(mktemp -d) && mkdir "$headers/tree_sitter"
+cp "$(perl -MAlien::Tree::Sitter -e 'print Alien::Tree::Sitter->dist_dir')/include/tree_sitter/parser.h" \
+  "$headers/tree_sitter/"
+C_INCLUDE_PATH=$headers cpanm Text::Treesitter
+cpanm Text::Treesitter::Bash
+```
 
 ## Development
 

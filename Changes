@@ -1,6 +1,7 @@
 {{$NEXT}}
 
-  - Requires Alien::Tree::Sitter 0.001 for the tree-sitter headers; the
+  - Requires a system libtree-sitter with pkg-config, which Text::Treesitter
+    links, and Alien::Tree::Sitter 0.001 for the grammar headers; the
     grammar is built once per process and shared by every instance, and a
     failed build reports the compiler output
   - parse() croaks on invalid UTF-8 and on NUL bytes
