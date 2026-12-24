@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-24T20:30:18Z
+created: 2026-12-24T18:17:56Z
+id: 11
+priority: medium
+started: 2026-12-24T18:29:02Z
+status: done
+title: Needs a system libtree-sitter through Text::Treesitter
+updated: 2026-12-24T20:30:18Z
+---
+
+Text::Treesitter 0.13 asks pkg-config for a system tree-sitter in its Build.PL. Alien::Tree::Sitter gives this dist only the headers, so on a host without a system libtree-sitter (or with a .pc that reports another version) the chain does not install. Say so in the documentation, and check whether Text::Treesitter could take the Alien (upstream, a decision for the maintainer).
+
+Uncommitted: README, POD and Changes say a system libtree-sitter with pkg-config is needed (Build.PL: tree-sitter >= 0.6.3) and how to install Text::Treesitter where the package has no parser.h (measured on trixie, plain cpanm fails there). Text::Treesitter can already be built against the Alien via PKG_CONFIG_PATH + C_INCLUDE_PATH; upstream support is a maintainer decision, nothing sent.
